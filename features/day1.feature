@@ -6,9 +6,9 @@ Feature: Day 1 of Advent of Code
     Scenario: Part 1 gives the expected answer for the example
         When I request "/day1/1/day1test" using HTTP method "GET"
         Then the status code must be 200
-        And the response should be ""
+        And the response should be "186276"
 
     Scenario: Part 2 gives the expected answer for the example
         When I request "/day1/2/day1test" using HTTP method "GET"
         Then the status code must be 200
-        And the response should be ""
+        And the response should be "193050"

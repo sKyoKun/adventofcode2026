@@ -23,15 +23,19 @@ final class Day1Controller extends AbstractController
     public function part1(string $file): JsonResponse
     {
         $lines = $this->inputReader->getInput($file.'.txt');
-
-        return new JsonResponse('');
+        $mostUsedIds = $this->day1Service->returnCountIdsOrdered($lines, 'max');
+        $multiplied = array_product($mostUsedIds);
+        
+        return new JsonResponse($multiplied);
     }
 
     #[Route('/2/{file}', name: 'part2', requirements: ['file' => '\w+'], defaults: ['file' => 'day1'])]
     public function part2(string $file): JsonResponse
     {
         $lines = $this->inputReader->getInput($file.'.txt');
+        $mostUsedIds = $this->day1Service->returnCountIdsOrdered($lines, 'min');
+        $multiplied = array_product($mostUsedIds);
 
-        return new JsonResponse('');
+        return new JsonResponse($multiplied);
     }
 }
