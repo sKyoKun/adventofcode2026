@@ -11,4 +11,4 @@ Feature: Day 2 of Advent of Code
     Scenario: Part 2 gives the expected answer for the example
         When I request "/day2/2/day2test" using HTTP method "GET"
         Then the status code must be 200
-        And the response should be ""
+        And the response should be "103"

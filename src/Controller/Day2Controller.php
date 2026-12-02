@@ -39,7 +39,9 @@ final class Day2Controller extends AbstractController
     public function part2(string $file): JsonResponse
     {
         $lines = $this->inputReader->getInput($file.'.txt');
+        $program = $this->inputParser->splitLinesIntoCharacters($lines)[0];
+        $totalDistance = $this->day2Service->calculateFurthestDistance('r', $program);
 
-        return new JsonResponse('');
+        return new JsonResponse($totalDistance);
     }
 }
